@@ -11,7 +11,7 @@
   </defs>
 
   <text x="40" y="46" font-size="20" font-weight="bold" fill="#263238">续流二极管：断电瞬间给线圈电流留一条回路</text>
-  <text x="40" y="70" font-size="11" fill="#616161">来源：400 板块 433 §433.3 · 口径：低压直流，线圈两端反向并联一只开关二极管（1N4148 / 1N4007）· 2026-11-23</text>
+  <text x="40" y="70" font-size="11" fill="#616161">来源：400 板块 434 §434.1 · 口径：低压直流，线圈两端反向并联一只开关二极管（1N4148 / 1N4007）· 2026-11-23</text>
 
   <!-- 左区：通电时 -->
   <rect x="40" y="96" width="560" height="384" rx="6" fill="#fafafa" stroke="#cfd8dc" stroke-width="1"/>
