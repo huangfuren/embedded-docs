@@ -61,7 +61,7 @@
   <text x="620" y="372" font-size="13" font-weight="bold" fill="#263238">行优先：第 0 行铺完，紧接着铺第 1 行</text>
   <text x="620" y="398" font-size="12" fill="#37474f">内存里没有「二维」——只有 6 个连续格子</text>
   <text x="620" y="422" font-size="12" fill="#37474f">首元素地址 == 整个数组地址 == 第 0 行地址</text>
-  <text x="620" y="446" font-size="12" fill="#37474f">三个身份不同，值是同一个数（133 §133.3）</text>
+  <text x="620" y="446" font-size="12" fill="#37474f">三个身份不同，值是同一个数（135 §135.3）</text>
   <text x="620" y="470" font-size="12" fill="#37474f">用元素指针连续走 6 步，正好按行铺完</text>
 
   <rect x="40" y="516" width="1120" height="58" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
