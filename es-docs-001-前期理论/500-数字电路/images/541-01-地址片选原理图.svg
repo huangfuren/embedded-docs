@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760"
+     font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="1200" height="760" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"
+            orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#607d8b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"
+            orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1565c0"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"
+            orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2e7d32"/>
+    </marker>
+  </defs>
+
+  <!-- 标题与来源 -->
+  <text x="40" y="36" font-size="20" font-weight="bold" fill="#263238">地址分两段：高位选块，低位选格</text>
+  <text x="40" y="60" font-size="12" fill="#616161">来源：541 §541.1~541.2 · 地址切分与 CS/OE/WE 分工对照正文 · 2026-12-01</text>
+
+  <!-- 地址条 -->
+  <text x="105" y="80" font-size="11" fill="#757575"
+        font-family="ui-monospace,Menlo,Consolas,monospace">A15</text>
+  <text x="688" y="80" font-size="11" fill="#757575"
+        font-family="ui-monospace,Menlo,Consolas,monospace">A6</text>
+  <text x="1082" y="80" font-size="11" fill="#757575"
+        font-family="ui-monospace,Menlo,Consolas,monospace">A0</text>
+  <rect x="100" y="85" width="600" height="40" rx="6" fill="#ffcc80" stroke="#e65100" stroke-width="2"/>
+  <text x="400" y="110" font-size="13" font-weight="bold" text-anchor="middle" fill="#7f3f00">高位：块选择位（A15~A6）——决定跟哪一块芯片打交道</text>
+  <rect x="700" y="85" width="400" height="40" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+  <text x="900" y="110" font-size="13" font-weight="bold" text-anchor="middle" fill="#0d2f5c">低位：片内位（A5~A0）</text>
+
+  <!-- 高位 → 片选译码器 -->
+  <line x1="400" y1="125" x2="400" y2="170" stroke="#607d8b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="280" y="170" width="240" height="45" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="400" y="198" font-size="13" font-weight="bold" text-anchor="middle" fill="#123314">片选译码器（N 根 CS 只亮 1 根）</text>
+
+  <!-- 低位 → 片内地址总线 -->
+  <line x1="900" y1="125" x2="900" y2="300" stroke="#1565c0" stroke-width="2"/>
+  <circle cx="900" cy="300" r="3" fill="#1565c0"/>
+  <text x="912" y="245" font-size="11" fill="#0d2f5c">进每块芯片的片内译码器</text>
+
+  <!-- 片内地址总线横轨（画在芯片之下） -->
+  <line x1="100" y1="300" x2="1100" y2="300" stroke="#1565c0" stroke-width="2"/>
+  <line x1="122" y1="300" x2="122" y2="330" stroke="#1565c0" stroke-width="1"/>
+  <line x1="247" y1="300" x2="247" y2="330" stroke="#1565c0" stroke-width="1"/>
+  <line x1="372" y1="300" x2="372" y2="330" stroke="#1565c0" stroke-width="1"/>
+  <line x1="497" y1="300" x2="497" y2="330" stroke="#1565c0" stroke-width="1"/>
+  <line x1="622" y1="300" x2="622" y2="330" stroke="#1565c0" stroke-width="1"/>
+  <line x1="747" y1="300" x2="747" y2="330" stroke="#1565c0" stroke-width="1"/>
+  <line x1="872" y1="300" x2="872" y2="330" stroke="#1565c0" stroke-width="1"/>
+  <line x1="997" y1="300" x2="997" y2="330" stroke="#1565c0" stroke-width="1"/>
+
+  <!-- 选中芯片 5 的 CS 线（绿，唯一有效） -->
+  <line x1="430" y1="215" x2="430" y2="262" stroke="#2e7d32" stroke-width="2"/>
+  <line x1="430" y1="262" x2="777" y2="262" stroke="#2e7d32" stroke-width="2"/>
+  <line x1="777" y1="262" x2="777" y2="324" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="790" y="284" font-size="11" fill="#1b5e20">CS5 = 0（本次有效）</text>
+
+  <!-- 其余芯片的 CS 引脚短划 -->
+  <line x1="152" y1="312" x2="152" y2="330" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="277" y1="312" x2="277" y2="330" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="402" y1="312" x2="402" y2="330" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="527" y1="312" x2="527" y2="330" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="652" y1="312" x2="652" y2="330" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="902" y1="312" x2="902" y2="330" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="1027" y1="312" x2="1027" y2="330" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="340" y="290" font-size="11" fill="#757575" text-anchor="middle">各自的 CS 引脚（每次只拉低一根）</text>
+
+  <!-- 8 块芯片 -->
+  <rect x="100" y="330" width="105" height="100" rx="6" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="152" y="375" font-size="13" font-weight="bold" text-anchor="middle" fill="#9e9e9e">芯片 0</text>
+  <text x="152" y="398" font-size="11" text-anchor="middle" fill="#9e9e9e">未选中 · 高阻</text>
+  <rect x="225" y="330" width="105" height="100" rx="6" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="277" y="375" font-size="13" font-weight="bold" text-anchor="middle" fill="#9e9e9e">芯片 1</text>
+  <text x="277" y="398" font-size="11" text-anchor="middle" fill="#9e9e9e">未选中 · 高阻</text>
+  <rect x="350" y="330" width="105" height="100" rx="6" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="402" y="375" font-size="13" font-weight="bold" text-anchor="middle" fill="#9e9e9e">芯片 2</text>
+  <text x="402" y="398" font-size="11" text-anchor="middle" fill="#9e9e9e">未选中 · 高阻</text>
+  <rect x="475" y="330" width="105" height="100" rx="6" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="527" y="375" font-size="13" font-weight="bold" text-anchor="middle" fill="#9e9e9e">芯片 3</text>
+  <text x="527" y="398" font-size="11" text-anchor="middle" fill="#9e9e9e">未选中 · 高阻</text>
+  <rect x="600" y="330" width="105" height="100" rx="6" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="652" y="375" font-size="13" font-weight="bold" text-anchor="middle" fill="#9e9e9e">芯片 4</text>
+  <text x="652" y="398" font-size="11" text-anchor="middle" fill="#9e9e9e">未选中 · 高阻</text>
+  <rect x="725" y="330" width="105" height="100" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="777" y="372" font-size="13" font-weight="bold" text-anchor="middle" fill="#123314">芯片 5</text>
+  <text x="777" y="395" font-size="11" text-anchor="middle" fill="#1b3d1e">被选中，接管总线</text>
+  <rect x="850" y="330" width="105" height="100" rx="6" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="902" y="375" font-size="13" font-weight="bold" text-anchor="middle" fill="#9e9e9e">芯片 6</text>
+  <text x="902" y="398" font-size="11" text-anchor="middle" fill="#9e9e9e">未选中 · 高阻</text>
+  <rect x="975" y="330" width="105" height="100" rx="6" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="1027" y="375" font-size="13" font-weight="bold" text-anchor="middle" fill="#9e9e9e">芯片 7</text>
+  <text x="1027" y="398" font-size="11" text-anchor="middle" fill="#9e9e9e">未选中 · 高阻</text>
+
+  <!-- 数据总线 -->
+  <line x1="122" y1="430" x2="122" y2="470" stroke="#607d8b" stroke-width="1"/>
+  <line x1="247" y1="430" x2="247" y2="470" stroke="#607d8b" stroke-width="1"/>
+  <line x1="372" y1="430" x2="372" y2="470" stroke="#607d8b" stroke-width="1"/>
+  <line x1="497" y1="430" x2="497" y2="470" stroke="#607d8b" stroke-width="1"/>
+  <line x1="622" y1="430" x2="622" y2="470" stroke="#607d8b" stroke-width="1"/>
+  <line x1="747" y1="430" x2="747" y2="470" stroke="#2e7d32" stroke-width="2"/>
+  <line x1="872" y1="430" x2="872" y2="470" stroke="#607d8b" stroke-width="1"/>
+  <line x1="997" y1="430" x2="997" y2="470" stroke="#607d8b" stroke-width="1"/>
+  <line x1="100" y1="470" x2="1100" y2="470" stroke="#607d8b" stroke-width="2.5"/>
+  <text x="400" y="495" font-size="12" fill="#37474f" text-anchor="middle">D[7:0] 数据总线：8 块共用，CS 保证任何时刻只有一块在说话</text>
+
+  <!-- 两张分工卡 -->
+  <rect x="40" y="520" width="520" height="110" rx="6" fill="#fff9c4" stroke="#f9a825" stroke-width="1"/>
+  <text x="60" y="548" font-size="14" font-weight="bold" fill="#8d6e00">为什么必须有 CS 这根线</text>
+  <text x="60" y="574" font-size="12" fill="#7f3f00">8 块芯片共用同一组数据线：两块同时输出 = 电平互相打架，读到的全是乱码</text>
+  <text x="60" y="596" font-size="12" fill="#7f3f00">CS 拉低这块芯片才接管总线；拉高就从总线上"拔下来"，输出高阻</text>
+
+  <rect x="620" y="520" width="540" height="110" rx="6" fill="#e8f5e9" stroke="#388e3c" stroke-width="1"/>
+  <text x="640" y="548" font-size="14" font-weight="bold" fill="#1b5e20">CS / OE / WE 的分工</text>
+  <text x="640" y="574" font-size="12" fill="#1b3d1e">CS = 是不是我 · OE = 读的时候放数据 · WE = 写的时候收数据</text>
+  <text x="640" y="596" font-size="12" fill="#1b3d1e">读要 CS+OE，写要 CS+WE——CS 是点名，OE/WE 是点名之后干什么</text>
+
+  <!-- 结论块 -->
+  <rect x="40" y="646" width="1120" height="52" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="60" y="668" font-size="13" font-weight="bold" fill="#7f3f00">对 CPU 来说，地址空间是一个连续的平面</text>
+  <text x="60" y="690" font-size="12" fill="#5d4037">第 1000 号格子在哪颗芯片上，由外围译码电路负责——指令层面完全看不见（mem.c 里 &amp; 0x7 就是"只取片内低位"）</text>
+
+  <!-- 图例 -->
+  <rect x="40" y="712" width="14" height="14" rx="3" fill="#ffcc80" stroke="#e65100" stroke-width="1"/>
+  <text x="60" y="724" font-size="12" fill="#37474f">高位（选块）</text>
+  <rect x="180" y="712" width="14" height="14" rx="3" fill="#bbdefb" stroke="#1565c0" stroke-width="1"/>
+  <text x="200" y="724" font-size="12" fill="#37474f">低位（选格）</text>
+  <rect x="320" y="712" width="14" height="14" rx="3" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="340" y="724" font-size="12" fill="#37474f">被选中芯片</text>
+  <rect x="450" y="712" width="14" height="14" rx="3" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="470" y="724" font-size="12" fill="#37474f">未选中（高阻）</text>
+  <rect x="600" y="712" width="14" height="14" rx="3" fill="#ffffff" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="620" y="724" font-size="12" fill="#37474f">共用数据总线</text>
+</svg>
