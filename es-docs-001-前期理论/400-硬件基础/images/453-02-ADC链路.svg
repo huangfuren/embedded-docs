@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <title>从光照到动作：ADC 采样链路</title>
+  <defs>
+    <marker id="arwG" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#90a4ae"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="540" fill="#ffffff"/>
+
+  <text x="60" y="46" font-size="20" font-weight="bold" fill="#0d2f5c">从光照到动作：模拟量进 MCU 的五站</text>
+  <text x="60" y="70" font-size="11" fill="#616161">来源：400 板块 453 §453.6 · 12 位 ADC、Vref=3.3V 的取值 · 2026-12-06</text>
+
+  <!-- 站 1 -->
+  <rect x="40" y="100" width="170" height="160" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="58" y="128" font-size="13" font-weight="bold" fill="#0d47a1">① 光敏分压</text>
+  <text x="58" y="156" font-size="11.5" fill="#0d2f5c">光照 → 阻值变化</text>
+  <text x="58" y="178" font-size="11.5" fill="#0d2f5c">→ 分压点电压</text>
+  <text x="58" y="206" font-size="11" fill="#616161">输出：0~3.3V</text>
+  <text x="58" y="228" font-size="11" fill="#c62828">阻抗高（可达百 kΩ）</text>
+
+  <!-- 站 2 -->
+  <rect x="230" y="100" width="170" height="160" rx="6" fill="#fff9c4" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="248" y="128" font-size="13" font-weight="bold" fill="#5d4700">② 缓冲/限流</text>
+  <text x="248" y="156" font-size="11.5" fill="#5d4700">运放跟随或加长采样</text>
+  <text x="248" y="178" font-size="11.5" fill="#5d4700">把源阻抗降下来</text>
+  <text x="248" y="206" font-size="11" fill="#616161">目的：让采样电容充满</text>
+  <text x="248" y="228" font-size="11" fill="#c62828">省了 → 读数偏低</text>
+
+  <!-- 站 3 -->
+  <rect x="420" y="100" width="170" height="160" rx="6" fill="#d1c4e9" stroke="#5e35b1" stroke-width="1.5"/>
+  <text x="438" y="128" font-size="13" font-weight="bold" fill="#311b92">③ ADC 量化</text>
+  <text x="438" y="156" font-size="11.5" fill="#311b92">模拟电压 → 码值</text>
+  <text x="438" y="178" font-size="11.5" fill="#311b92">1 LSB = Vref/4096</text>
+  <text x="438" y="206" font-size="11" fill="#616161">≈ 0.806mV / 码</text>
+  <text x="438" y="228" font-size="11" fill="#c62828">有噪声，读数会跳</text>
+
+  <!-- 站 4 -->
+  <rect x="610" y="100" width="170" height="160" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="628" y="128" font-size="13" font-weight="bold" fill="#123314">④ 滤波</text>
+  <text x="628" y="156" font-size="11.5" fill="#1b3d1e">均值 / 中值 / 低通</text>
+  <text x="628" y="178" font-size="11.5" fill="#1b3d1e">8 次均值噪声 ↓√8</text>
+  <text x="628" y="206" font-size="11" fill="#616161">代价：响应变慢</text>
+  <text x="628" y="228" font-size="11" fill="#c62828">滤波治不了电源纹波</text>
+
+  <!-- 站 5 -->
+  <rect x="800" y="100" width="170" height="160" rx="6" fill="#fff9c4" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="818" y="128" font-size="13" font-weight="bold" fill="#5d4700">⑤ 阈值判断</text>
+  <text x="818" y="156" font-size="11.5" fill="#5d4700">亮灯 0.75V</text>
+  <text x="818" y="178" font-size="11.5" fill="#5d4700">灭灯 0.55V</text>
+  <text x="818" y="206" font-size="11" fill="#616161">回差 200mV 防闪</text>
+  <text x="818" y="228" font-size="11" fill="#c62828">单阈值 → 临界抖动</text>
+
+  <!-- 站 6 -->
+  <rect x="990" y="100" width="170" height="160" rx="6" fill="#a5d6a7" stroke="#1b5e20" stroke-width="2"/>
+  <text x="1008" y="128" font-size="13" font-weight="bold" fill="#123314">动作</text>
+  <text x="1008" y="156" font-size="11.5" fill="#1b3d1e">点亮 LED / 上报</text>
+  <text x="1008" y="178" font-size="11.5" fill="#1b3d1e">或驱动继电器</text>
+  <text x="1008" y="206" font-size="11" fill="#616161">可回读、可记录</text>
+  <text x="1008" y="228" font-size="11" fill="#1b5e20">这就是"可编程"</text>
+
+  <path d="M 210 180 L 228 180" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <path d="M 400 180 L 418 180" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <path d="M 590 180 L 608 180" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <path d="M 780 180 L 798 180" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <path d="M 970 180 L 988 180" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arwG)"/>
+
+  <!-- 数值换算条 -->
+  <rect x="40" y="286" width="1120" height="86" rx="6" fill="#f1f8e9" stroke="#2e7d32" stroke-width="1"/>
+  <text x="60" y="312" font-size="13" font-weight="bold" fill="#1b5e20">同一路信号在每一站的数值（12 位、Vref=3.3V）</text>
+  <text x="60" y="338" font-size="11.5" fill="#37474f">白天 Vb=0.30V → 码值 ≈372 ｜ 阈值 Vb=0.70V → 码值 ≈869 ｜ 中点 1.65V → 2048 ｜ 深夜 3.00V → ≈3723</text>
+  <text x="60" y="360" font-size="11.5" fill="#37474f">上位机看到的不是"亮/暗"，而是 372 / 3723 这样的整数；判断逻辑写在码值上，阈值要随传感器离散性标定。</text>
+
+  <!-- 结论 -->
+  <rect x="40" y="392" width="1120" height="76" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="60" y="418" font-size="13" font-weight="bold" fill="#bf360c">两处最容易翻车：源阻抗太高（读数偏低）、阈值卡在临界点（灯一直闪）</text>
+  <text x="60" y="442" font-size="11.5" fill="#5d4037">前者属采样时序问题，加跟随器或加长采样时间；后者属控制策略问题，加迟滞（软件两个阈值，或硬件正反馈）。</text>
+
+  <!-- 图例 -->
+  <rect x="60" y="492" width="22" height="12" rx="3" fill="#bbdefb" stroke="#1565c0" stroke-width="1"/>
+  <text x="90" y="502" font-size="11" fill="#37474f">传感与分压</text>
+  <rect x="210" y="492" width="22" height="12" rx="3" fill="#fff9c4" stroke="#f9a825" stroke-width="1"/>
+  <text x="240" y="502" font-size="11" fill="#37474f">配套与判断</text>
+  <rect x="360" y="492" width="22" height="12" rx="3" fill="#d1c4e9" stroke="#5e35b1" stroke-width="1"/>
+  <text x="390" y="502" font-size="11" fill="#37474f">转换</text>
+  <rect x="470" y="492" width="22" height="12" rx="3" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1"/>
+  <text x="500" y="502" font-size="11" fill="#37474f">处理</text>
+  <rect x="580" y="492" width="22" height="12" rx="3" fill="#a5d6a7" stroke="#1b5e20" stroke-width="1"/>
+  <text x="610" y="502" font-size="11" fill="#37474f">输出动作</text>
+</svg>

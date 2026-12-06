@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <title>板子不跑的四步体检</title>
+  <defs>
+    <marker id="arwG" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#90a4ae"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="740" fill="#ffffff"/>
+
+  <text x="60" y="46" font-size="20" font-weight="bold" fill="#0d2f5c">板子不跑：按四件骨架逐项体检</text>
+  <text x="60" y="70" font-size="11" fill="#616161">来源：400 板块 451 §451.6 · 顺序不可跳：电源是根，后面的读数都要在它正确的前提下才有意义 · 2026-12-06</text>
+
+  <!-- 起点 -->
+  <rect x="480" y="92" width="240" height="48" rx="24" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="600" y="122" font-size="15" font-weight="bold" fill="#0d2f5c" text-anchor="middle">上电后没有任何反应</text>
+  <path d="M 600 140 L 600 168" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arwG)"/>
+
+  <!-- ① 供电 -->
+  <rect x="60" y="176" width="1080" height="96" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+  <text x="96" y="212" font-size="17" font-weight="bold" fill="#0d47a1">①</text>
+  <text x="132" y="212" font-size="14" font-weight="bold" fill="#0d2f5c">量 3.3V 轨对 GND 的电压</text>
+  <text x="132" y="240" font-size="11.5" fill="#0d47a1">正常：3.14~3.47V（3.3V ±5%）</text>
+  <text x="620" y="240" font-size="11.5" fill="#c62828">0V → 查输入、保险、LDO 未使能；读数 5V → 立刻断电</text>
+
+  <path d="M 60 286 L 60 300" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arwG)"/>
+
+  <!-- ② 复位 -->
+  <rect x="60" y="290" width="1080" height="96" rx="6" fill="#ffcc80" stroke="#e65100" stroke-width="2"/>
+  <text x="96" y="326" font-size="17" font-weight="bold" fill="#bf360c">②</text>
+  <text x="132" y="326" font-size="14" font-weight="bold" fill="#7f3f00">量复位脚（NRST）对 GND 的电压</text>
+  <text x="132" y="354" font-size="11.5" fill="#bf360c">正常：运行时接近 VDD（如 3.3V，低有效复位）</text>
+  <text x="620" y="354" font-size="11.5" fill="#c62828">一直 0V → 按键短路、电容击穿、外部复位芯片在拉低</text>
+
+  <path d="M 60 400 L 60 414" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arwG)"/>
+
+  <!-- ③ 时钟 -->
+  <rect x="60" y="404" width="1080" height="96" rx="6" fill="#d1c4e9" stroke="#5e35b1" stroke-width="2"/>
+  <text x="96" y="440" font-size="17" font-weight="bold" fill="#311b92">③</text>
+  <text x="132" y="440" font-size="14" font-weight="bold" fill="#311b92">软件翻转 GPIO，测实际频率</text>
+  <text x="132" y="468" font-size="11.5" fill="#311b92">正常：与配置的定时器频率一致</text>
+  <text x="620" y="468" font-size="11.5" fill="#c62828">差 10 倍/100 倍 → 没切到外部晶振，或回退到内部 RC</text>
+
+  <path d="M 60 514 L 60 528" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arwG)"/>
+
+  <!-- ④ BOOT -->
+  <rect x="60" y="518" width="1080" height="96" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="96" y="554" font-size="17" font-weight="bold" fill="#2e7d32">④</text>
+  <text x="132" y="554" font-size="14" font-weight="bold" fill="#123314">看 BOOT 跳线/拨码的位置</text>
+  <text x="132" y="582" font-size="11.5" fill="#1b3d1e">正常：运行时应停在「从主 Flash 启动」档</text>
+  <text x="620" y="582" font-size="11.5" fill="#c62828">串口烧不进 → 拉高 BOOT0 再复位；烧完忘了拉回 → 不跑</text>
+
+  <!-- 结论 -->
+  <rect x="60" y="632" width="1080" height="56" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="80" y="658" font-size="13" font-weight="bold" fill="#bf360c">四件都通过仍不跑 → 问题在程序或外设，换调试器；四件里有不通过 → 停在这一步修完再往下</text>
+  <text x="80" y="678" font-size="11" fill="#5d4037">判据：每一步都能给出一句"读数是多少"，而不是"应该没问题"</text>
+  <rect x="60" y="698" width="22" height="12" rx="3" fill="#bbdefb" stroke="#1565c0" stroke-width="1"/>
+  <text x="90" y="708" font-size="11" fill="#37474f">供电</text>
+  <rect x="180" y="698" width="22" height="12" rx="3" fill="#ffcc80" stroke="#e65100" stroke-width="1"/>
+  <text x="210" y="708" font-size="11" fill="#37474f">复位</text>
+  <rect x="300" y="698" width="22" height="12" rx="3" fill="#d1c4e9" stroke="#5e35b1" stroke-width="1"/>
+  <text x="330" y="708" font-size="11" fill="#37474f">时钟</text>
+  <rect x="420" y="698" width="22" height="12" rx="3" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1"/>
+  <text x="450" y="708" font-size="11" fill="#37474f">启动配置</text>
+</svg>

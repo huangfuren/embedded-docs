@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <title>MCU 上电时序：四件依次成立</title>
+  <defs>
+    <marker id="arwG" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#90a4ae"/>
+    </marker>
+    <marker id="arwO" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#e65100"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="520" fill="#ffffff"/>
+
+  <text x="60" y="46" font-size="20" font-weight="bold" fill="#0d2f5c">上电时序：四件按顺序成立，芯片才开始跑</text>
+  <text x="60" y="70" font-size="11" fill="#616161">来源：400 板块 451 §451.2~451.5 · 时间轴为 R=10kΩ、C=100nF 的典型取值 · 2026-12-06</text>
+
+  <!-- ① 电压爬升 -->
+  <rect x="60" y="100" width="255" height="150" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+  <text x="78" y="128" font-size="13" font-weight="bold" fill="#0d2f5c">① 电压爬升</text>
+  <text x="78" y="156" font-size="11.5" fill="#0d2f5c">LDO 输出从 0V 升到 3.3V</text>
+  <text x="78" y="178" font-size="11.5" fill="#0d2f5c">每个 VDD 脚旁的 0.1μF</text>
+  <text x="78" y="200" font-size="11.5" fill="#0d2f5c">补上瞬态电流</text>
+  <text x="78" y="230" font-size="11" fill="#0d47a1">判据：3.14~3.47V</text>
+
+  <!-- ② 复位保持 -->
+  <rect x="335" y="100" width="255" height="150" rx="6" fill="#ffcc80" stroke="#e65100" stroke-width="2"/>
+  <text x="353" y="128" font-size="13" font-weight="bold" fill="#7f3f00">② 复位保持</text>
+  <text x="353" y="156" font-size="11.5" fill="#7f3f00">电容未充电 → NRST 为低</text>
+  <text x="353" y="178" font-size="11.5" fill="#7f3f00">芯片被按住，不执行</text>
+  <text x="353" y="200" font-size="11.5" fill="#7f3f00">RC 充电到门限才放行</text>
+  <text x="353" y="230" font-size="11" fill="#bf360c">约 1.2ms（−RC·ln(1−Vth/VCC)）</text>
+
+  <!-- ③ 时钟起振 -->
+  <rect x="610" y="100" width="255" height="150" rx="6" fill="#d1c4e9" stroke="#5e35b1" stroke-width="2"/>
+  <text x="628" y="128" font-size="13" font-weight="bold" fill="#311b92">③ 时钟起振</text>
+  <text x="628" y="156" font-size="11.5" fill="#311b92">晶振起振，或切到内部 RC</text>
+  <text x="628" y="178" font-size="11.5" fill="#311b92">PLL 锁定后给内核供频</text>
+  <text x="628" y="200" font-size="11.5" fill="#311b92">负载电容按 CL 取值</text>
+  <text x="628" y="230" font-size="11" fill="#311b92">判据：GPIO 翻转频率对得上</text>
+
+  <!-- ④ 取指执行 -->
+  <rect x="885" y="100" width="255" height="150" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="903" y="128" font-size="13" font-weight="bold" fill="#123314">④ 取指执行</text>
+  <text x="903" y="156" font-size="11.5" fill="#1b3d1e">BOOT 决定从 Flash 取指</text>
+  <text x="903" y="178" font-size="11.5" fill="#1b3d1e">复位向量 → 启动文件</text>
+  <text x="903" y="200" font-size="11.5" fill="#1b3d1e">→ main() 第一行</text>
+  <text x="903" y="230" font-size="11" fill="#2e7d32">判据：程序真正跑起来</text>
+
+  <!-- 时间轴 -->
+  <rect x="60" y="272" width="255" height="10" rx="3" fill="#bbdefb"/>
+  <rect x="335" y="272" width="255" height="10" rx="3" fill="#ffcc80"/>
+  <rect x="610" y="272" width="255" height="10" rx="3" fill="#d1c4e9"/>
+  <rect x="885" y="272" width="255" height="10" rx="3" fill="#c8e6c9"/>
+  <text x="60" y="302" font-size="11" fill="#616161">t = 0</text>
+  <text x="590" y="302" font-size="11" fill="#616161" text-anchor="end">t ≈ 1.2ms 放行</text>
+  <text x="865" y="302" font-size="11" fill="#616161" text-anchor="end">t ≈ 数 ms 起振</text>
+  <text x="1140" y="302" font-size="11" fill="#616161" text-anchor="end">t ≈ 数十 ms 进入 main</text>
+
+  <path d="M 315 277 L 333 277" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <path d="M 590 277 L 608 277" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <path d="M 865 277 L 883 277" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arwG)"/>
+
+  <!-- 结论块 -->
+  <rect x="60" y="330" width="1080" height="86" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="80" y="358" font-size="13" font-weight="bold" fill="#bf360c">时序的意义：每一步都在等前一步「稳下来」，不是浪费时间</text>
+  <text x="80" y="382" font-size="11.5" fill="#5d4037">复位没放开就取指 → 从随机状态开始跑；时钟没起振就取指 → 指令不前进；BOOT 配错 → 取到的不是你的程序。</text>
+  <text x="80" y="402" font-size="11.5" fill="#5d4037">所以排查「板子不跑」时，按这个顺序量：电压 → 复位脚 → 翻转频率 → BOOT 跳线，正好是从左到右。</text>
+
+  <!-- 图例 -->
+  <rect x="60" y="462" width="22" height="12" rx="3" fill="#bbdefb" stroke="#1565c0" stroke-width="1"/>
+  <text x="90" y="472" font-size="11" fill="#37474f">供电</text>
+  <rect x="190" y="462" width="22" height="12" rx="3" fill="#ffcc80" stroke="#e65100" stroke-width="1"/>
+  <text x="220" y="472" font-size="11" fill="#37474f">复位</text>
+  <rect x="300" y="462" width="22" height="12" rx="3" fill="#d1c4e9" stroke="#5e35b1" stroke-width="1"/>
+  <text x="330" y="472" font-size="11" fill="#37474f">时钟</text>
+  <rect x="410" y="462" width="22" height="12" rx="3" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1"/>
+  <text x="440" y="472" font-size="11" fill="#37474f">启动与执行</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <title>迟滞：两个阈值让灯不再闪</title>
+  <defs>
+    <marker id="arwO" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e65100"/>
+    </marker>
+    <marker id="arwG" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="560" fill="#ffffff"/>
+
+  <text x="60" y="46" font-size="20" font-weight="bold" fill="#0d2f5c">迟滞：灯灭与灯亮用两个不同的阈值</text>
+  <text x="60" y="70" font-size="11" fill="#616161">来源：400 板块 453 §453.5 · 示例回差 200mV，实际取值应大于"灯亮引起的 Vb 变化量" · 2026-12-06</text>
+
+  <!-- 灭状态 -->
+  <rect x="120" y="180" width="300" height="110" rx="55" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/>
+  <text x="270" y="226" font-size="17" font-weight="bold" fill="#546e7a" text-anchor="middle">灯灭</text>
+  <text x="270" y="254" font-size="11.5" fill="#546e7a" text-anchor="middle">Vb &lt; 0.55V 必灭</text>
+  <text x="270" y="274" font-size="11" fill="#616161" text-anchor="middle">环境亮，光敏阻值小</text>
+
+  <!-- 亮状态 -->
+  <rect x="780" y="180" width="300" height="110" rx="55" fill="#ffcc80" stroke="#e65100" stroke-width="2.5"/>
+  <text x="930" y="226" font-size="17" font-weight="bold" fill="#7f3f00" text-anchor="middle">灯亮</text>
+  <text x="930" y="254" font-size="11.5" fill="#7f3f00" text-anchor="middle">Vb &gt; 0.75V 必亮</text>
+  <text x="930" y="274" font-size="11" fill="#5d4037" text-anchor="middle">环境暗，光敏阻值大</text>
+
+  <!-- 灭 -> 亮 -->
+  <path d="M 420 214 C 520 160, 680 160, 780 214" fill="none" stroke="#e65100" stroke-width="2.5" marker-end="url(#arwO)"/>
+  <text x="600" y="150" font-size="11.5" fill="#bf360c" text-anchor="middle">Vb 升到 0.75V 以上 → 开灯</text>
+  <text x="600" y="170" font-size="11" fill="#616161" text-anchor="middle">（天变暗，阻值变大）</text>
+
+  <!-- 亮 -> 灭 -->
+  <path d="M 780 258 C 680 312, 520 312, 420 258" fill="none" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arwG)"/>
+  <text x="600" y="336" font-size="11.5" fill="#1b5e20" text-anchor="middle">Vb 降到 0.55V 以下才关灯</text>
+  <text x="600" y="356" font-size="11" fill="#616161" text-anchor="middle">（天变亮，阻值变小）</text>
+
+  <!-- 回差带 -->
+  <rect x="440" y="392" width="320" height="86" rx="6" fill="#fff9c4" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="600" y="418" font-size="13" font-weight="bold" fill="#5d4700" text-anchor="middle">回差带 0.55V ~ 0.75V</text>
+  <text x="600" y="442" font-size="11.5" fill="#5d4700" text-anchor="middle">落在这段里保持原状态，不动作</text>
+  <text x="600" y="462" font-size="11" fill="#616161" text-anchor="middle">这就是"不闪"的全部秘密</text>
+
+  <!-- 对照 -->
+  <rect x="60" y="392" width="330" height="86" rx="6" fill="#ffcdd2" stroke="#c62828" stroke-width="1.5"/>
+  <text x="80" y="418" font-size="13" font-weight="bold" fill="#7f0000">只有一个阈值会怎样</text>
+  <text x="80" y="440" font-size="11.5" fill="#7f0000">临界光线下：亮 → 光照微增 → 灭</text>
+  <text x="80" y="460" font-size="11.5" fill="#7f0000">→ 又暗 → 又亮，形成振荡</text>
+
+  <rect x="810" y="392" width="330" height="86" rx="6" fill="#e8f5e9" stroke="#388e3c" stroke-width="1"/>
+  <text x="830" y="418" font-size="13" font-weight="bold" fill="#1b5e20">回差取多大</text>
+  <text x="830" y="440" font-size="11.5" fill="#1b3d1e">大于灯亮引起的 Vb 变化量</text>
+  <text x="830" y="460" font-size="11.5" fill="#1b3d1e">工程经验：满量程的 5%~15%</text>
+
+  <!-- 图例 -->
+  <rect x="60" y="516" width="22" height="12" rx="3" fill="#eceff1" stroke="#90a4ae" stroke-width="1"/>
+  <text x="90" y="526" font-size="11" fill="#37474f">灯灭（低电平输出）</text>
+  <rect x="240" y="516" width="22" height="12" rx="3" fill="#ffcc80" stroke="#e65100" stroke-width="1"/>
+  <text x="270" y="526" font-size="11" fill="#37474f">灯亮（输出动作）</text>
+  <rect x="420" y="516" width="22" height="12" rx="3" fill="#fff9c4" stroke="#f9a825" stroke-width="1"/>
+  <text x="450" y="526" font-size="11" fill="#37474f">回差带（不动作区）</text>
+  <rect x="610" y="516" width="22" height="12" rx="3" fill="#ffcdd2" stroke="#c62828" stroke-width="1"/>
+  <text x="640" y="526" font-size="11" fill="#37474f">无迟滞的风险</text>
+  <rect x="770" y="516" width="22" height="12" rx="3" fill="#e8f5e9" stroke="#388e3c" stroke-width="1"/>
+  <text x="800" y="526" font-size="11" fill="#37474f">回差取值方法</text>
+</svg>
