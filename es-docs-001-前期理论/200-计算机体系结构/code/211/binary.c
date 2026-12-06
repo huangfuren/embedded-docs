@@ -26,7 +26,7 @@ int main(void)
             bits4((unsigned)v, o);
         } else if (v > -8) {
             bits4(0x8u | (unsigned)(-v), s);    /* 原码：符号位 1 + 绝对值 */
-            bits4((~twos) & 0xFu, o);           /* 反码：补码按位取反 */
+            bits4((~(unsigned)(-v)) & 0xFu, o); /* 反码：对正数原值按位取反 */
         } else {
             s[0] = '-'; s[1] = '-'; s[2] = '\0';/* -8 在原码/反码里表示不出来 */
             o[0] = '-'; o[1] = '-'; o[2] = '\0';
