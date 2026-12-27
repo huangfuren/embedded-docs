@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <title>200-51单片机板块地图：五模块一条主线，从最小系统到外设逐个接通</title>
+  <rect x="0" y="0" width="1200" height="460" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arwG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2e7d32"/>
+    </marker>
+  </defs>
+
+  <text x="60" y="46" font-size="20" font-weight="bold" fill="#1b5e20">200-51单片机 · 板块地图</text>
+  <text x="60" y="70" font-size="11" fill="#616161">依据：尚硅谷《嵌入式技术之51单片机》V2.1.0 第1章与 Day01 课堂笔记 · 2026-12-26 · 芯片口径：STC89C52RC-40I-LQFP44</text>
+  <text x="60" y="98" font-size="13" font-weight="bold" fill="#37474f">五模块一条主线：先让最小系统跑起来，再逐个接通 GPIO、输入、显示、总线与传感器外设</text>
+
+  <!-- ===== 210 基础与GPIO ===== -->
+  <rect x="60" y="114" width="196" height="200" rx="6" fill="#a5d6a7" stroke="#1b5e20" stroke-width="2"/>
+  <rect x="78" y="132" width="46" height="18" rx="9" fill="#ffffff"/>
+  <text x="101" y="145" font-size="11" font-weight="bold" fill="#1b5e20" text-anchor="middle">210</text>
+  <text x="78" y="176" font-size="13" font-weight="bold" fill="#123314">基础与GPIO</text>
+  <text x="78" y="202" font-size="11.5" fill="#1b3d1e">211 最小系统（已落地）</text>
+  <text x="78" y="224" font-size="11.5" fill="#1b3d1e">212 开发环境与烧录</text>
+  <text x="78" y="246" font-size="11.5" fill="#1b3d1e">213 GPIO 与 LED</text>
+  <text x="78" y="268" font-size="11.5" fill="#1b3d1e">214 数码管与模块化编程</text>
+  <text x="78" y="298" font-size="11" fill="#1b5e20">入口：先让芯片跑起来</text>
+
+  <line x1="260" y1="214" x2="277" y2="214" stroke="#2e7d32" stroke-width="2" marker-end="url(#arwG)"/>
+
+  <!-- ===== 220 输入与中断 ===== -->
+  <rect x="281" y="114" width="196" height="200" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <rect x="299" y="132" width="46" height="18" rx="9" fill="#eceff1"/>
+  <text x="322" y="145" font-size="11" font-weight="bold" fill="#37474f" text-anchor="middle">220</text>
+  <text x="299" y="176" font-size="13" font-weight="bold" fill="#123314">输入与中断</text>
+  <text x="299" y="202" font-size="11.5" fill="#1b3d1e">221 独立 / 矩阵按键</text>
+  <text x="299" y="224" font-size="11.5" fill="#1b3d1e">222 蜂鸣器</text>
+  <text x="299" y="246" font-size="11.5" fill="#1b3d1e">223 中断与外部中断</text>
+  <text x="299" y="268" font-size="11.5" fill="#1b3d1e">224 定时器中断</text>
+  <text x="299" y="298" font-size="11" fill="#2e5230">规划：按键、声音、定时</text>
+
+  <line x1="481" y1="214" x2="498" y2="214" stroke="#2e7d32" stroke-width="2" marker-end="url(#arwG)"/>
+
+  <!-- ===== 230 显示与串口 ===== -->
+  <rect x="502" y="114" width="196" height="200" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <rect x="520" y="132" width="46" height="18" rx="9" fill="#eceff1"/>
+  <text x="543" y="145" font-size="11" font-weight="bold" fill="#37474f" text-anchor="middle">230</text>
+  <text x="520" y="176" font-size="13" font-weight="bold" fill="#123314">显示与串口</text>
+  <text x="520" y="202" font-size="11.5" fill="#1b3d1e">231 点阵 LED（74HC595）</text>
+  <text x="520" y="224" font-size="11.5" fill="#1b3d1e">232 UART 串口通信</text>
+  <text x="520" y="246" font-size="11.5" fill="#1b3d1e">从点阵扫描到串口帧</text>
+  <text x="520" y="298" font-size="11" fill="#2e5230">规划：把结果送出去</text>
+
+  <line x1="702" y1="214" x2="719" y2="214" stroke="#2e7d32" stroke-width="2" marker-end="url(#arwG)"/>
+
+  <!-- ===== 240 I2C总线 ===== -->
+  <rect x="723" y="114" width="196" height="200" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <rect x="741" y="132" width="46" height="18" rx="9" fill="#eceff1"/>
+  <text x="764" y="145" font-size="11" font-weight="bold" fill="#37474f" text-anchor="middle">240</text>
+  <text x="741" y="176" font-size="13" font-weight="bold" fill="#123314">I2C 总线</text>
+  <text x="741" y="202" font-size="11.5" fill="#1b3d1e">241 I2C 协议与驱动</text>
+  <text x="741" y="224" font-size="11.5" fill="#1b3d1e">242 EEPROM（AT24C02）</text>
+  <text x="741" y="246" font-size="11.5" fill="#1b3d1e">243 OLED 显示</text>
+  <text x="741" y="268" font-size="11.5" fill="#1b3d1e">一根总线挂多个器件</text>
+  <text x="741" y="298" font-size="11" fill="#2e5230">规划：两根线与从设备</text>
+
+  <line x1="923" y1="214" x2="940" y2="214" stroke="#2e7d32" stroke-width="2" marker-end="url(#arwG)"/>
+
+  <!-- ===== 250 传感器与时钟 ===== -->
+  <rect x="944" y="114" width="196" height="200" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <rect x="962" y="132" width="46" height="18" rx="9" fill="#eceff1"/>
+  <text x="985" y="145" font-size="11" font-weight="bold" fill="#37474f" text-anchor="middle">250</text>
+  <text x="962" y="176" font-size="13" font-weight="bold" fill="#123314">传感器与时钟</text>
+  <text x="962" y="202" font-size="11.5" fill="#1b3d1e">251 DS18B20 温度检测</text>
+  <text x="962" y="224" font-size="11.5" fill="#1b3d1e">252 DS1302 实时时钟</text>
+  <text x="962" y="246" font-size="11.5" fill="#1b3d1e">单总线与三线器件</text>
+  <text x="962" y="298" font-size="11" fill="#2e5230">规划：温度与时间</text>
+
+  <!-- ===== 主线规矩条 ===== -->
+  <rect x="60" y="334" width="1080" height="64" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="84" y="360" font-size="14" font-weight="bold" fill="#7f3f00">主线只有一条：先让最小系统跑起来（211），再按 210 → 220 → 230 → 240 → 250 逐模块接通外设</text>
+  <text x="84" y="384" font-size="12" fill="#5d4037">每册只解决一类任务；前册的引脚与时序概念是后册的前置，跳读会在初始化、时序或寄存器配置处卡住。</text>
+
+  <!-- ===== 图例 ===== -->
+  <rect x="60" y="420" width="22" height="14" rx="3" fill="#a5d6a7" stroke="#1b5e20" stroke-width="1.5"/>
+  <text x="92" y="431" font-size="11" fill="#37474f">起步入口：210（211 概念册已落地）</text>
+  <rect x="330" y="420" width="22" height="14" rx="3" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="362" y="431" font-size="11" fill="#37474f">后续模块：220～250（规划中）</text>
+  <rect x="600" y="420" width="22" height="14" rx="3" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="632" y="431" font-size="11" fill="#37474f">主线：模块顺序 = 学习顺序</text>
+</svg>
